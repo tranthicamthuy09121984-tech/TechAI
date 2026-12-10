@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link class="company-link" href="https://github.com/tranthicamthuy09121984 tech/aibot/tree/main" target="_blank" rel="noopener noreferrer">
+<title>TechAI | NguyezCodex Inc.</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #0b0c10;
+  --panel: #13151b;
+  --panel2: #1a1d25;
+  --border: #282b35;
+  --text: #f1f3f8;
+  --muted: #8b91a1;
+  --accent: #7766ff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  height: 100vh;
+  overflow: hidden;
+}
+
+button, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  color: inherit;
+}
+
+/* APP */
+
+.app {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 270px;
+  min-width: 270px;
+  background: #101116;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  transition: transform .25s ease;
+  z-index: 10;
+}
+
+.sidebar.closed {
+  transform: translateX(-100%);
+  margin-left: -270px;
+}
+
+.sidebar-top {
+  padding: 20px 16px 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 22px;
+}
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #7766ff, #b35dff);
+  box-shadow: 0 5px 25px #7766ff40;
+}
+
+.new-chat {
+  width: 100%;
+  border: 1px solid #34313f;
+  background: #1b1923;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: left;
+  transition: .2s;
+}
+
+.new-chat:hover {
+  background: #262333;
+  border-color: var(--accent);
+}
+
+.history-title {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 18px 18px 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.history {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 10px;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 10px;
+  border-radius: 10px;
+  margin-bottom: 4px;
+  color: #b5b6c3;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.history-item:hover,
+.history-item.active {
+  background: #201e29;
+  color: white;
+}
+
+.history-name {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.delete-chat {
+  background: transparent;
+  border: none;
+  color: #777;
+  padding: 4px;
+  display: none;
+}
+
+.history-item:hover .delete-chat {
+  display: block;
+}
+
+.delete-chat:hover {
+  color: #ff7272;
+}
+
+.sidebar-bottom {
+  padding: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.company-link {
+  display: block;
+  text-decoration: none;
+  color: #a7a4b4;
+  font-size: 12px;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.company-link:hover {
+  background: var(--panel2);
+  color: white;
+}
+
+/* MAIN */
+
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  height: 66px;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 14px;
+}
+
+.icon-button {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #c5c6d0;
+  border-radius: 10px;
+  width: 40px;
+  height: 40px;
+  font-size: 19px;
+}
+
+.icon-button:hover {
+  background: var(--panel2);
+  border-color: var(--border);
+}
+
+.top-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.status {
+  margin-left: auto;
+  font-size: 12px;
+  color: #74d7a0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  background: #53d68a;
+  border-radius: 50%;
+}
+
+/* CHAT */
+
+.chat-box {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 35px 20px;
+}
+
+.chat-inner {
+  max-width: 850px;
+  width: 100%;
+  margin: auto;
+}
+
+.welcome {
+  text-align: center;
+  padding: 60px 15px 35px;
+}
+
+.welcome-logo {
+  width: 68px;
+  height: 68px;
+  margin: auto auto 22px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  background: linear-gradient(135deg, #7766ff, #bd61ff);
+  box-shadow: 0 10px 40px #7766ff25;
+}
+
+.welcome h1 {
+  font-size: clamp(27px, 4vw, 38px);
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.welcome p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.message {
+  max-width: 85%;
+  line-height: 1.8;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.message.user {
+  align-self: flex-end;
+  background: #29243d;
+  border: 1px solid #38314f;
+  padding: 12px 16px;
+  border-radius: 18px 18px 5px 18px;
+  white-space: pre-wrap;
+}
+
+.message.bot {
+  align-self: flex-start;
+  color: #d6d8e3;
+  padding: 4px 2px;
+}
+
+.message.bot strong {
+  color: white;
+}
+
+.message.bot code {
+  background: #242632;
+  border: 1px solid #343746;
+  color: #c7baff;
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.message.bot ul {
+  padding-left: 20px;
+  margin: 8px 0;
+}
+
+.message.bot li {
+  margin: 4px 0;
+}
+
+.typing {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* INPUT */
+
+.input-area {
+  flex-shrink: 0;
+  padding: 12px 20px 16px;
+  border-top: 1px solid #20222b;
+}
+
+.input-inner {
+  max-width: 850px;
+  margin: auto;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tool-button {
+  background: #15171e;
+  border: 1px solid #292c36;
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: #b9bbc8;
+  font-size: 12px;
+  transition: .2s;
+}
+
+.tool-button:hover {
+  background: #242431;
+  color: white;
+  border-color: #50466f;
+}
+
+.input-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  background: #171920;
+  border: 1px solid #2b2e39;
+  border-radius: 18px;
+  padding: 12px;
+  transition: border-color .2s;
+}
+
+.input-container:focus-within {
+  border-color: #6456cb;
+}
+
+textarea {
+  flex: 1;
+  min-width: 0;
+  resize: none;
+  max-height: 170px;
+  min-height: 25px;
+  outline: none;
+  border: none;
+  background: transparent;
+  color: white;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+textarea::placeholder {
+  color: #777b89;
+}
+
+.send-button {
+  flex-shrink: 0;
+  width: 39px;
+  height: 39px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #7766ff, #a55cff);
+  color: white;
+  font-size: 17px;
+}
+
+.send-button:hover {
+  filter: brightness(1.15);
+}
+
+.footer {
+  text-align: center;
+  color: #666b78;
+  font-size: 10px;
+  margin-top: 10px;
+}
+
+/* MOBILE */
+
+@media(max-width: 760px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    box-shadow: 15px 0 50px #0008;
+  }
+
+  .sidebar.closed {
+    transform: translateX(-100%);
+    margin-left: 0;
+  }
+
+  .topbar {
+    padding: 0 12px;
+  }
+
+  .chat-box {
+    padding: 18px 13px;
+  }
+
+  .welcome {
+    padding-top: 45px;
+  }
+
+  .message {
+    max-width: 95%;
+  }
+
+  .input-area {
+    padding: 10px 10px 12px;
+  }
+
+  .toolbar {
+    gap: 6px;
+  }
+
+  .tool-button {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .status {
+    font-size: 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app" id="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-top">
+      <div class="brand">
+        <div class="brand-icon">✦</div>
+        <span>TechAI</span>
+      </div>
+
+      <button class="new-chat" onclick="newChat()">
+        ＋ Cuộc trò chuyện mới
+      </button>
+    </div>
+
+    <div class="history-title">Lịch sử trò chuyện</div>
+    <div class="history" id="history"></div>
+
+    <div class="sidebar-bottom">
+      <a class="company-link"
+         href="https://sites.google.com/view/nguyezcodex-inc/inc"
+         target="_blank"
+         rel="noopener noreferrer">
+        ◈ NguyezCodex Inc.
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <header class="topbar">
+      <button class="icon-button"
+              onclick="toggleSidebar()"
+              title="Ẩn / hiện thanh bên">
+        ☰
+      </button>
+
+      <div class="top-title">TechAI</div>
+
+      <div class="status">
+        <span class="status-dot"></span>
+        Online
+      </div>
+    </header>
+
+    <section class="chat-box" id="chatBox">
+      <div class="chat-inner">
+
+        <div class="welcome" id="welcome">
+          <div class="welcome-logo">✦</div>
+          <h1>Xin chào, tôi là TechAI</h1>
+          <p>
+            AI for creativity and discovery.<br>
+            Hãy bắt đầu cuộc trò chuyện của bạn.
+          </p>
+        </div>
+
+        <div class="messages" id="messages"></div>
+
+      </div>
+    </section>
+
+    <!-- INPUT -->
+    <section class="input-area">
+      <div class="input-inner">
+
+        <div class="toolbar">
+
+          <button class="tool-button"
+                  onclick="insertPrompt('image')">
+            🖼️ Hình ảnh
+          </button>
+
+          <button class="tool-button"
+                  onclick="insertPrompt('video')">
+            🎬 Video
+          </button>
+
+          <button class="tool-button"
+                  onclick="insertPrompt('connect')">
+            🔗 Kết nối
+          </button>
+
+          <button class="tool-button" onclick="window.location.href='https://sites.google.com/view/nguyezcodex-inc/inc'">
+            🏢 NguyezCodex Inc.
+          </button>
+
+        </div>
+
+        <div class="input-container">
+          <textarea
+            id="input"
+            rows="1"
+            placeholder="Nhắn tin cho TechAI..."
+            onkeydown="handleKey(event)"
+            oninput="resizeInput(this)">
+          </textarea>
+
+          <button class="send-button" onclick="sendMessage()">
+            ↑
+          </button>
+        </div>
+
+        <div class="footer">
+          © 2026 NguyezCodex Inc. · AI for creativity and discovery
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+/* =========================================
+   CONFIG
+========================================= */
+
+const STORAGE_KEY = "techai_chats";
+
+let chats = [];
+
+try {
+  chats = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  if (!Array.isArray(chats)) chats = [];
+} catch {
+  chats = [];
+}
+
+let currentChatId = null;
+
+const sidebar = document.getElementById("sidebar");
+const input = document.getElementById("input");
+const messages = document.getElementById("messages");
+const welcome = document.getElementById("welcome");
+const chatBox = document.getElementById("chatBox");
+
+/* =========================================
+   SIDEBAR
+PC: mở sẵn
+Mobile: đóng sẵn
+========================================= */
+
+function setupSidebar() {
+  if (window.innerWidth <= 760) {
+    sidebar.classList.add("closed");
+  } else {
+    sidebar.classList.remove("closed");
+  }
+}
+
+function toggleSidebar() {
+  sidebar.classList.toggle("closed");
+}
+
+setupSidebar();
+
+/* =========================================
+   CHAT HISTORY
+========================================= */
+
+function saveChats() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(chats));
+  } catch (error) {
+    console.warn("Không thể lưu lịch sử chat:", error);
+  }
+}
+
+function newChat() {
+  const chat = {
+    id: Date.now().toString() + Math.random().toString(36).slice(2),
+    title: "Cuộc trò chuyện mới",
+    messages: [],
+    createdAt: Date.now()
+  };
+
+  chats.unshift(chat);
+  currentChatId = chat.id;
+
+  saveChats();
+  renderHistory();
+  renderChat();
+
+  input.focus();
+}
+
+function getCurrentChat() {
+  return chats.find(chat => chat.id === currentChatId);
+}
+
+function loadChat(id) {
+  currentChatId = id;
+
+  renderChat();
+  renderHistory();
+
+  if (window.innerWidth <= 760) {
+    sidebar.classList.add("closed");
+  }
+
+  input.focus();
+}
+
+function deleteChat(id, event) {
+  event.stopPropagation();
+
+  chats = chats.filter(chat => chat.id !== id);
+
+  if (currentChatId === id) {
+    currentChatId = chats.length ? chats[0].id : null;
+  }
+
+  saveChats();
+  renderHistory();
+  renderChat();
+
+  if (!currentChatId) {
+    newChat();
+  }
+}
+
+function renderHistory() {
+  const history = document.getElementById("history");
+
+  history.innerHTML = "";
+
+  chats.forEach(chat => {
+    const item = document.createElement("div");
+
+    item.className =
+      "history-item" +
+      (chat.id === currentChatId ? " active" : "");
+
+    item.onclick = () => loadChat(chat.id);
+
+    const name = document.createElement("span");
+    name.className = "history-name";
+    name.textContent = "▤ " + chat.title;
+
+    const del = document.createElement("button");
+    del.className = "delete-chat";
+    del.textContent = "×";
+    del.title = "Xóa cuộc trò chuyện";
+    del.onclick = event => deleteChat(chat.id, event);
+
+    item.appendChild(name);
+    item.appendChild(del);
+
+    history.appendChild(item);
+  });
+}
+
+function renderChat() {
+  messages.innerHTML = "";
+
+  const chat = getCurrentChat();
+
+  if (!chat || chat.messages.length === 0) {
+    welcome.style.display = "block";
+  } else {
+    welcome.style.display = "none";
+
+    chat.messages.forEach(message => {
+      addMessageElement(message.role, message.content);
+    });
+  }
+
+  scrollToBottom();
+}
+
+/* =========================================
+   MESSAGE RENDER
+========================================= */
+
+function addMessageElement(role, content) {
+  const element = document.createElement("div");
+  element.className = "message " + role;
+
+  if (role === "bot") {
+    element.innerHTML = formatBotMessage(content);
+  } else {
+    element.textContent = content;
+  }
+
+  messages.appendChild(element);
+
+  return element;
+}
+
+function formatBotMessage(text) {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+    .replace(/`(.*?)`/g, "<code>$1</code>")
+    .replace(/\n/g, "<br>");
+}
+
+function scrollToBottom() {
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+/* =========================================
+   PROMPT BUTTONS
+   Xóa prompt cũ từ phải sang trái
+   Gõ prompt mới từ trái sang phải
+========================================= */
+
+const prompts = {
+  image: "Hãy giúp tôi làm một bức ảnh có đặc điểm là: ",
+  video: "Hãy tạo giúp tôi một video có đặc điểm là: ",
+  connect: "Kết nối với: "
+};
+
+let activePrompt = "";
+let animationTimer = null;
+let animationVersion = 0;
+
+function cancelPromptAnimation() {
+  animationVersion++;
+
+  if (animationTimer !== null) {
+    clearInterval(animationTimer);
+    animationTimer = null;
+  }
+}
+
+function insertPrompt(type) {
+  const newPrompt = prompts[type];
+
+  if (!newPrompt) return;
+
+  cancelPromptAnimation();
+
+  input.focus();
+
+  const version = animationVersion;
+  const currentValue = input.value;
+
+  /*
+    Chỉ nhận diện prompt cũ nếu nó vẫn nằm
+    ở đầu nội dung textarea.
+  */
+
+  let oldPrompt = "";
+
+  if (activePrompt && currentValue.startsWith(activePrompt)) {
+    oldPrompt = activePrompt;
+  }
+
+  /*
+    Phần nội dung người dùng tự nhập
+    phía sau prompt được giữ nguyên.
+  */
+
+  let remaining = currentValue;
+
+  if (oldPrompt) {
+    remaining = currentValue.slice(oldPrompt.length);
+  }
+
+  /*
+    Xóa prompt cũ từ phải sang trái.
+  */
+
+  let deleteIndex = oldPrompt.length;
+
+  function deleteStep() {
+    if (version !== animationVersion) return;
+
+    if (deleteIndex > 0) {
+      deleteIndex--;
+
+      input.value =
+        oldPrompt.substring(0, deleteIndex) + remaining;
+
+      input.setSelectionRange(deleteIndex, deleteIndex);
+      resizeInput(input);
+
+      return;
+    }
+
+    clearInterval(animationTimer);
+    animationTimer = null;
+
+    typeNewPrompt(newPrompt, remaining, version);
+  }
+
+  if (oldPrompt.length > 0) {
+    animationTimer = setInterval(deleteStep, 13);
+  } else {
+    typeNewPrompt(newPrompt, remaining, version);
+  }
+}
+
+function typeNewPrompt(text, remaining, version) {
+  if (version !== animationVersion) return;
+
+  activePrompt = text;
+
+  let index = 0;
+
+  input.value = remaining;
+  input.setSelectionRange(0, 0);
+
+  animationTimer = setInterval(() => {
+    if (version !== animationVersion) {
+      clearInterval(animationTimer);
+      animationTimer = null;
+      return;
+    }
+
+    index++;
+
+    input.value = text.substring(0, index) + remaining;
+
+    const cursorPosition = index;
+
+    input.setSelectionRange(cursorPosition, cursorPosition);
+    resizeInput(input);
+
+    if (index >= text.length) {
+      clearInterval(animationTimer);
+      animationTimer = null;
+    }
+  }, 22);
+}
+
+/* =========================================
+   TECHAI BUTTON
+========================================= */
+
+function returnTechAI() {
+  cancelPromptAnimation();
+
+  input.focus();
+
+  if (!currentChatId) {
+    newChat();
+  }
+
+  const chat = getCurrentChat();
+
+  welcome.style.display =
+    chat && chat.messages.length === 0 ? "block" : "none";
+
+  scrollToBottom();
+}
+
+/* =========================================
+   CONNECTION SERVICE RECOGNITION
+========================================= */
+
+function getConnectionReminder(text) {
+  const lower = text.trim().toLowerCase();
+
+  if (!lower.startsWith("kết nối với:")) {
+    return null;
+  }
+
+  const service = lower
+    .replace(/^kết nối với:\s*/, "")
+    .trim();
+
+  if (!service) {
+    return {
+      message:
+`**Bạn muốn kết nối dịch vụ nào?**
+
+Ví dụ:
+- Kết nối với: Gemini
+- Kết nối với: ChatGPT
+- Kết nối với: Claude
+- Kết nối với: Canva
+- Kết nối với: DeepSeek
+- Kết nối với: Meta AI
+- Kết nối với: Copilot`
+    };
+  }
+
+  if (service.includes("claude")) {
+    return {
+      message:
+`**Kết nối Claude**
+
+Cấu hình backend:
+
+- Environment Variable: \`ANTHROPIC_API_KEYS\`
+- Provider: Anthropic
+- API key cần lưu ở server.
+
+Không nhúng API key vào HTML hoặc JavaScript frontend.`
+    };
+  }
+
+  if (service.includes("chatgpt") || service.includes("openai")) {
+    return {
+      message:
+`**Kết nối ChatGPT / OpenAI**
+
+Cấu hình backend:
+
+- Environment Variable: \`OPENAI_API_KEYS\`
+- Provider: OpenAI
+- API key lưu ở server, không nhúng vào frontend.`
+    };
+  }
+
+  if (service.includes("gemini")) {
+    return {
+      message:
+`**Kết nối Gemini**
+
+Cấu hình backend:
+
+- Environment Variable: \`GEMINI_API_KEYS\`
+- Provider: Google AI
+- API key cần được lưu an toàn ở server.`
+    };
+  }
+
+  if (service.includes("meta ai") || service === "meta") {
+    return {
+      message:
+`**Kết nối Meta AI**
+
+Cấu hình dự kiến:
+
+- Environment Variable: \`METAI_API_KEYS\`
+- Cần xác định API chính thức phù hợp của Meta.
+- Backend cần triển khai phương thức tích hợp tương ứng.
+
+Meta AI consumer không có một API key chung cho mọi tính năng.`
+    };
+  }
+
+  if (service.includes("canva")) {
+    return {
+      message:
+`**Kết nối Canva**
+
+Canva Developer Integration thường sử dụng OAuth:
+
+- \`CANVA_CLIENT_ID\`
+- \`CANVA_CLIENT_SECRET\`
+- OAuth Redirect URI
+- Access Token sau khi xác thực
+
+Không có một API key chung để mở toàn bộ chức năng Canva. Cần đăng ký ứng dụng và sử dụng API/quyền Canva hỗ trợ.`
+    };
+  }
+
+  if (service.includes("deepseek")) {
+    return {
+      message:
+`**Kết nối DeepSeek**
+
+Cấu hình backend:
+
+- Environment Variable: \`DEEPSEEK_API_KEYS\`
+- Provider: DeepSeek
+- API key lưu an toàn trên server.`
+    };
+  }
+
+  if (service.includes("copilot")) {
+    return {
+      message:
+`**Kết nối Microsoft Copilot**
+
+Copilot không có API key consumer chung để kết nối mọi tính năng.
+
+Cần xác định dịch vụ Microsoft/API phù hợp, sau đó cấu hình xác thực ở backend.`
+    };
+  }
+
+  if (service.includes("techai")) {
+    return {
+      message:
+`**Bạn đang ở TechAI!**
+
+Đây là giao diện trò chuyện chính của TechAI.`
+    };
+  }
+
+  return {
+    message:
+`**Kết nối ${service}**
+
+TechAI chưa có cấu hình tích hợp cho dịch vụ này.
+
+Cần kiểm tra API chính thức, phương thức xác thực và cấu hình backend phù hợp.`
+  };
+}
+
+/* =========================================
+   SEND MESSAGE
+========================================= */
+
+function handleKey(event) {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage();
+  }
+}
+
+function resizeInput(element) {
+  element.style.height = "auto";
+  element.style.height =
+    Math.min(element.scrollHeight, 170) + "px";
+}
+
+function sendMessage() {
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  cancelPromptAnimation();
+
+  /*
+    Reset active prompt vì prompt đã được gửi.
+  */
+
+  activePrompt = "";
+
+  if (!currentChatId) {
+    newChat();
+  }
+
+  const chat = getCurrentChat();
+
+  if (!chat) return;
+
+  chat.messages.push({
+    role: "user",
+    content: text
+  });
+
+  if (
+    chat.title === "Cuộc trò chuyện mới" &&
+    chat.messages.length === 1
+  ) {
+    chat.title = text.substring(0, 35);
+  }
+
+  input.value = "";
+  resizeInput(input);
+
+  welcome.style.display = "none";
+
+  addMessageElement("user", text);
+
+  saveChats();
+  renderHistory();
+  scrollToBottom();
+
+  showBotResponse(text);
+}
+
+/* =========================================
+   DEMO RESPONSE
+========================================= */
+
+function showBotResponse(userText) {
+  const chat = getCurrentChat();
+
+  if (!chat) return;
+
+  const typing = document.createElement("div");
+  typing.className = "message bot typing";
+  typing.textContent = "TechAI đang xử lý...";
+  messages.appendChild(typing);
+
+  scrollToBottom();
+
+  setTimeout(() => {
+    typing.remove();
+
+    const connection = getConnectionReminder(userText);
+
+    let response;
+
+    if (connection) {
+      response = connection.message;
+    } else {
+      response =
+`TechAI đã nhận được tin nhắn của bạn:
+
+"${userText}"
+
+Đây là giao diện demo. Để có câu trả lời AI thực sự, cần kết nối API ở backend.`;
+    }
+
+    chat.messages.push({
+      role: "bot",
+      content: response
+    });
+
+    addMessageElement("bot", response);
+
+    saveChats();
+    renderHistory();
+    scrollToBottom();
+
+  }, 650);
+}
+
+/* =========================================
+   INIT
+========================================= */
+
+renderHistory();
+
+if (chats.length > 0) {
+  currentChatId = chats[0].id;
+  renderChat();
+} else {
+  newChat();
+}
+
+input.focus();
+
+fetch("https://raw.githubusercontent.com/tranthicamthuy09121984-tech/aibot/refs/heads/main/.env?token=GHSAT0AAAAAAERTDV4ESZ4QOJ66JDDARZGE2YKL65Q")
+    .then(res => res.text())
+    .then(env => {
+        console.log(env);
+    });
+
+fetch("https://raw.githubusercontent.com/tranthicamthuy09121984-tech/aibot/refs/heads/main/.env.example?token=GHSAT0AAAAAAERTDV4E7LJ6RVOFALZLYN7S2YKMC7A")
+    .then(res => res.text())
+    .then(env => {
+        console.log(env.example);
+    });
+</script>
+
+</body>
+</html>
